@@ -1,0 +1,1207 @@
+/* ==========================================================================
+   أكمة — v2: the editorial layer.
+   Loaded only with ?design=v2. A printed page, not a dashboard: one type
+   scale, one card, hairline rules, and motion that only explains.
+   ========================================================================== */
+
+html.v2 {
+  --paper:       #F7F3EA;
+  --paper-2:     #F1EBDE;
+  --surface:     #FFFCF5;
+  --surface-2:   #F4EEE1;
+  --ink:         #121B16;
+  --ink-2:       #47524B;
+  --ink-3:       #8B928A;
+  --line:        #E2D8C4;
+  --line-2:      #EEE6D6;
+  --accent:      #8C6A34;
+  --accent-2:    #C09A5B;
+  --accent-soft: #F3E9D4;
+  --deep:        #10231D;
+  --deep-2:      #0A1813;
+  --deep-ink:    #F5EDDD;
+  --deep-ink-2:  rgba(245, 237, 221, .60);
+  --deep-ink-3:  rgba(245, 237, 221, .32);
+
+  --r-xl: 16px;
+  --r-lg: 16px;
+  --r-md: 12px;
+  --r-sm: 9px;
+
+  --shadow-1: 0 1px 0 rgba(18, 27, 22, .04);
+  --shadow-2: 0 1px 0 rgba(18, 27, 22, .05), 0 22px 44px -34px rgba(18, 27, 22, .5);
+
+  --ease: cubic-bezier(.2, .7, .3, 1);
+  --dur: 240ms;
+  --rule: 1px solid var(--line);
+  --gutter: 20px;
+}
+
+html.v2[data-theme="dark"] {
+  --paper:       #0B100E;
+  --paper-2:     #080D0B;
+  --surface:     #101815;
+  --surface-2:   #0D1411;
+  --ink:         #EFE7D8;
+  --ink-2:       #A3ACA4;
+  --ink-3:       #6B766F;
+  --line:        #1E2A24;
+  --line-2:      #17211C;
+  --accent:      #C6A265;
+  --accent-2:    #D8B87F;
+  --deep:        #0E1F1A;
+  --deep-2:      #08130F;
+  --shadow-1:    0 1px 0 rgba(0, 0, 0, .3);
+  --shadow-2:    0 1px 0 rgba(0, 0, 0, .35), 0 24px 48px -34px rgba(0, 0, 0, .9);
+}
+
+/* ---------- type: one scale, obeyed everywhere ---------- */
+html.v2 body {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.8;
+  letter-spacing: 0;
+  background: var(--paper);
+}
+html.v2 .app { padding-left: var(--gutter); padding-right: var(--gutter); }
+@media (max-width: 999px) { html.v2 .app { max-width: 560px; } }
+html.v2 .screen-body { gap: 26px; }
+
+html.v2 .num,
+html.v2 .hero-time, html.v2 .rail-time, html.v2 .row-meta,
+html.v2 .prayer-time, html.v2 .time, html.v2 .count-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ---------- masthead ---------- */
+html.v2 .topbar {
+  padding-top: calc(10px + env(safe-area-inset-top));
+  padding-bottom: 12px;
+  background: var(--paper);
+  border-bottom: var(--rule);
+}
+html.v2 .wordmark {
+  font-size: 21px; font-weight: 700; letter-spacing: -0.01em; gap: 8px;
+}
+html.v2 .wordmark .mark { width: 19px; height: 19px; stroke-width: 1.4; }
+html.v2 .icon-btn {
+  background: none; border: 0; border-radius: 0; color: var(--ink-2);
+  width: 34px; height: 34px; margin-inline-end: -6px;
+  transition: color var(--dur) var(--ease), opacity var(--dur) var(--ease);
+}
+html.v2 .icon-btn:hover { background: none; color: var(--ink); }
+html.v2 .icon-btn:active { opacity: .55; }
+
+/* ---------- the hero: a printed page ---------- */
+html.v2 .hero {
+  border-radius: var(--r-xl);
+  padding: 20px 20px 18px;
+  background:
+    radial-gradient(130% 90% at 88% -20%, rgba(192, 154, 91, .18), transparent 62%),
+    linear-gradient(160deg, #16302A 0%, #10241E 54%, #0A1712 100%);
+  box-shadow: inset 0 0 0 1px rgba(245, 237, 221, .10), var(--shadow-2);
+}
+html.v2[data-theme="dark"] .hero {
+  background:
+    radial-gradient(130% 90% at 88% -20%, rgba(192, 154, 91, .14), transparent 62%),
+    linear-gradient(160deg, #122620 0%, #0D1C17 60%, #081310 100%);
+  box-shadow: inset 0 0 0 1px rgba(245, 237, 221, .07), var(--shadow-2);
+}
+html.v2 .hero::before {
+  width: 460px; height: 460px; top: -150px; left: -140px; opacity: .13;
+}
+html.v2 .hero::after { background: none; }
+
+html.v2 .hero-top { padding-bottom: 14px; border-bottom: 1px solid rgba(245, 237, 221, .10); }
+html.v2 .compass-n { background: none; padding: 0; color: var(--ink-3); }
+html.v2 .compass { border-color: var(--line); }
+html.v2 .loc-chip {
+  border: 0; border-radius: 0; padding: 0; background: none;
+  color: var(--deep-ink-2); font-size: 11.5px; font-weight: 500;
+  letter-spacing: .01em; gap: 6px;
+}
+html.v2 .loc-chip:hover { background: none; color: var(--deep-ink); }
+html.v2 .hero-date { font-size: 11.5px; color: var(--deep-ink-3); letter-spacing: .02em; }
+
+html.v2 .hero-body { margin-top: 22px; }
+html.v2 .hero-eyebrow {
+  font-size: 11px; color: var(--deep-ink-3);
+  letter-spacing: .14em; font-weight: 500;
+}
+html.v2 .hero-line { margin-top: 6px; gap: 14px; align-items: baseline; }
+html.v2 .hero-prayer {
+  font-family: var(--font-display);
+  font-size: 52px; line-height: 1.02; font-weight: 700; letter-spacing: -0.015em;
+  color: var(--deep-ink);
+}
+html.v2 .hero-time {
+  font-size: 19px; font-weight: 500; color: var(--accent-2); letter-spacing: .01em;
+}
+html.v2 .hero-count {
+  margin-top: 10px; font-size: 12.5px; color: var(--deep-ink-2); letter-spacing: .01em;
+}
+html.v2 .hero-count b { font-weight: 500; color: var(--deep-ink); }
+
+html.v2 .rail { margin-top: 26px; padding-top: 15px; }
+html.v2 .rail::before { top: 18px; background: rgba(245, 237, 221, .18); }
+html.v2 .rail-fill {
+  top: 18px;
+  width: calc(var(--p, 0%) * 0.8334);
+  background: linear-gradient(270deg, rgba(192, 154, 91, .18), var(--accent-2));
+}
+html.v2 .rail-dot { width: 5px; height: 5px; margin-bottom: 11px; background: rgba(245, 237, 221, .20); }
+html.v2 .rail-item.is-next .rail-dot { box-shadow: 0 0 0 5px rgba(192, 154, 91, .13); transform: none; }
+html.v2 .rail-name { font-size: 10px; letter-spacing: .04em; color: var(--deep-ink-3); }
+html.v2 .rail-time { font-size: 10.5px; color: var(--deep-ink-2); margin-top: 2px; }
+html.v2 .hero-link {
+  margin-top: 18px; padding-top: 14px;
+  border-top: 1px solid rgba(245, 237, 221, .10);
+  font-size: 11.5px; color: var(--deep-ink-2); letter-spacing: .02em;
+}
+html.v2 .hero-link:hover { color: var(--deep-ink); }
+
+/* ---------- section heads: a label and a rule ---------- */
+html.v2 .section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 2px; }
+html.v2 .section-head::after {
+  content: ""; flex: 1; height: 1px; background: var(--line);
+}
+html.v2 .section-label {
+  font-size: 10.5px; font-weight: 600; color: var(--ink-3);
+  letter-spacing: .16em; text-transform: none;
+}
+
+/* ---------- one card, one rhythm ---------- */
+html.v2 .card,
+html.v2 .rows,
+html.v2 .dhikr-card,
+html.v2 .done-card {
+  background: var(--surface);
+  border: var(--rule);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+}
+html.v2 .card { padding: 20px; }
+html.v2 .rows { overflow: hidden; padding: 0; }
+
+html.v2 .row {
+  padding: 16px 18px;
+  gap: 14px;
+  background: none;
+  border-radius: 0;
+  transition: background var(--dur) var(--ease);
+}
+html.v2 .row + .row { position: relative; }
+html.v2 .row + .row::before {
+  content: ""; position: absolute; top: 0; right: 18px; left: 18px;
+  height: 1px; background: var(--line-2);
+}
+html.v2 .row:active { background: var(--surface-2); }
+html.v2 .row-title { font-size: 14.5px; font-weight: 600; letter-spacing: -0.005em; }
+html.v2 .row-meta { font-size: 12px; color: var(--ink-3); margin-top: 3px; }
+html.v2 .row-icon {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: var(--surface-2); border: 1px solid var(--line-2);
+  color: var(--accent);
+}
+html.v2 .row-end .chev, html.v2 .row-end svg { width: 16px; height: 16px; color: var(--ink-3); }
+html.v2 .row-badge {
+  font-size: 10.5px; font-weight: 600; letter-spacing: .04em;
+  padding: 3px 9px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+}
+html.v2 .mini-bar { height: 2px; background: var(--line); margin-top: 9px; }
+html.v2 .mini-bar i { background: var(--accent); }
+
+/* ---------- buttons: one system ---------- */
+html.v2 .btn {
+  border-radius: var(--r-md);
+  font-size: 14px; font-weight: 600; letter-spacing: 0;
+  min-height: 44px; padding: 0 18px;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease),
+              border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+html.v2 .btn--primary { background: var(--ink); color: var(--paper); border: 1px solid var(--ink); }
+html.v2 .btn--primary:hover { background: #1D2A23; }
+html.v2 .btn--primary:active { transform: translateY(1px); }
+html.v2 .btn--ghost { background: none; border: 1px solid var(--line); color: var(--ink-2); }
+html.v2 .btn--ghost:hover { border-color: var(--ink-3); color: var(--ink); }
+html.v2 .btn[disabled] { opacity: .45; }
+
+/* ---------- tab bar: a rule, not a panel ---------- */
+html.v2 .tabbar {
+  background: var(--paper);
+  border-top: var(--rule);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+html.v2 .tabbar::before {
+  background: linear-gradient(to top, var(--paper) 0, var(--paper) 26px, transparent 44px);
+}
+html.v2 .tab {
+  padding: 9px 0 8px; font-size: 10px; font-weight: 500; letter-spacing: .02em;
+  color: var(--ink-3);
+}
+html.v2 .tab svg { width: 20px; height: 20px; stroke-width: 1.4; }
+html.v2 .tab.is-active { color: var(--ink); font-weight: 600; }
+html.v2 .tab.is-active svg { stroke-width: 1.7; }
+html.v2 .tab.is-active::after {
+  top: 0; width: 18px; height: 2px; border-radius: 0 0 2px 2px;
+  background: var(--accent); opacity: 1;
+}
+
+/* ---------- sheets, states ---------- */
+html.v2 .sheet {
+  border-radius: 18px 18px 0 0;
+  border-top: var(--rule);
+  background: var(--paper);
+}
+html.v2 .sheet-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+html.v2 .opt { border-radius: var(--r-md); }
+html.v2 .opt.is-on { background: var(--accent-soft); }
+
+/* ---------- inner screens ---------- */
+html.v2 .seg {
+  border: var(--rule); border-radius: 999px; padding: 3px; background: var(--surface);
+}
+html.v2 .seg button { border-radius: 999px; font-size: 13px; font-weight: 600; padding: 8px 16px; }
+html.v2 .seg button.is-active { background: var(--ink); color: var(--paper); }
+
+html.v2 .dhikr-card { padding: 24px 20px; }
+html.v2 .dhikr-label { font-size: 10.5px; letter-spacing: .16em; color: var(--ink-3); font-weight: 600; }
+html.v2 .dhikr-text {
+  font-family: var(--font-display);
+  font-size: 23px; line-height: 1.95; color: var(--ink);
+}
+html.v2 .count-btn { border-radius: var(--r-lg); }
+
+html.v2 .reader .ayah,
+html.v2 .ayah {
+  font-family: var(--font-quran);
+  line-height: 2.35;
+}
+
+html.v2 .prayer .row-title { font-family: var(--font-display); font-size: 17px; }
+
+html.v2 .foot { border-top: var(--rule); }
+html.v2 .foot-col-title { font-size: 10.5px; letter-spacing: .16em; font-weight: 600; }
+
+/* ---------- motion: one family, and only where it explains ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html.v2 *, html.v2 *::before, html.v2 *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- wide: an editorial two-column page ---------- */
+@media (min-width: 1000px) {
+  html.v2 .home .screen-body { gap: 30px 34px; }
+  html.v2 .hero { padding: 26px 26px 22px; }
+  html.v2 .hero-prayer { font-size: 58px; }
+  html.v2 .hero-time { font-size: 21px; }
+}
+
+/* ---------- v2 refinements ---------- */
+html.v2 .hero::before {
+  width: 400px; height: 400px; top: -140px; left: -118px; opacity: .055;
+}
+html.v2 .hero { padding: 18px 18px 16px; }
+html.v2 .hero-body { margin-top: 18px; }
+html.v2 .hero-prayer { font-size: 46px; }
+html.v2 .hero-time { font-size: 18px; }
+html.v2 .rail { margin-top: 20px; }
+html.v2 .rail-item { white-space: nowrap; }
+html.v2 .rail-name { font-size: 9.5px; }
+html.v2 .rail-time { font-size: 10px; white-space: nowrap; }
+html.v2 .hero-link { margin-top: 14px; padding-top: 12px; }
+
+/* numbers never wrap away from their marker */
+html.v2 .time-val { white-space: nowrap; flex: none; font-size: 18px; }
+html.v2 .time-val small { margin-right: 4px; }
+html.v2 .time-row { padding: 15px 18px; }
+html.v2 .time-row + .time-row::before { right: 18px; left: 18px; }
+html.v2 .time-name { font-family: var(--font-display); font-size: 18px; font-weight: 700; }
+html.v2 .time-note { font-size: 11.5px; margin-top: 2px; }
+html.v2 .time-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+
+/* editorial: glyphs, not app tiles */
+html.v2 .row-icon {
+  width: 22px; height: 22px; border: 0; background: none; border-radius: 0;
+  color: var(--accent);
+}
+html.v2 .row-icon svg { width: 19px; height: 19px; stroke-width: 1.35; }
+
+@media (min-width: 1000px) {
+  html.v2 .hero-prayer { font-size: 54px; }
+}
+
+/* ---------- no icon sits inside a container, anywhere ---------- */
+html.v2 .row-icon {
+  width: 19px; height: 19px; border: 0; background: none; border-radius: 0;
+  color: var(--ink-3); align-self: baseline; margin-top: 3px; flex: none;
+}
+html.v2 .row-icon svg { width: 19px; height: 19px; stroke-width: 1.3; }
+html.v2 .row:active .row-icon { color: var(--ink-2); }
+
+/* a label that already says it needs no glyph */
+html.v2 .settings .rows .row-icon,
+html.v2 .prayer .rows .row-icon { display: none; }
+
+html.v2 .icon-btn { background: none; border: 0; box-shadow: none; }
+html.v2 .icon-btn:hover { background: none; }
+html.v2 .tab { background: none; border: 0; box-shadow: none; }
+html.v2 .soc { background: none; border: 0; box-shadow: none; }
+html.v2 .seg button { box-shadow: none; }
+html.v2 .btn { box-shadow: none; }
+html.v2 .count-btn { box-shadow: none; }
+
+/* ---------- numerals and states are bare: no box anywhere ---------- */
+html.v2 .surah-num {
+  background: none !important; border: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important; width: auto !important; min-width: 0 !important;
+  height: auto !important; padding: 0 !important; display: inline !important;
+  font-variant-numeric: tabular-nums;
+}
+html.v2 .surah-num {
+  color: var(--accent); font-family: var(--font-display);
+  font-size: 17px; font-weight: 600; line-height: 1;
+  display: inline-block !important; min-width: 30px !important;
+  text-align: center; flex: none;
+  font-variant-numeric: tabular-nums;
+}
+/* the mushaf rosette that closes an ayah. Drawn once as an ornament and used
+   as a mask, so the rings take the accent in both themes; the number is real
+   text inside it, on the text baseline, sized in em of the ayah so it grows
+   with the reader's type size. No fill, no shadow, nothing that reads as a box. */
+html.v2 .ayah-num {
+  background: none !important; border: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important;
+  --rosette: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50.0 2.4 L52.1 2.9 L54.0 4.4 L55.7 6.4 L57.3 8.4 L58.8 10.1 L60.5 11.0 L62.3 11.0 L64.4 10.3 L66.8 9.3 L69.4 8.5 L71.8 8.2 L73.8 8.8 L75.3 10.3 L76.3 12.5 L76.8 15.1 L77.1 17.7 L77.6 19.9 L78.6 21.4 L80.1 22.4 L82.3 22.9 L84.9 23.2 L87.5 23.7 L89.7 24.7 L91.2 26.2 L91.8 28.2 L91.5 30.6 L90.7 33.2 L89.7 35.6 L89.0 37.7 L89.0 39.5 L89.9 41.2 L91.6 42.7 L93.6 44.3 L95.6 46.0 L97.1 47.9 L97.6 50.0 L97.1 52.1 L95.6 54.0 L93.6 55.7 L91.6 57.3 L89.9 58.8 L89.0 60.5 L89.0 62.3 L89.7 64.4 L90.7 66.8 L91.5 69.4 L91.8 71.8 L91.2 73.8 L89.7 75.3 L87.5 76.3 L84.9 76.8 L82.3 77.1 L80.1 77.6 L78.6 78.6 L77.6 80.1 L77.1 82.3 L76.8 84.9 L76.3 87.5 L75.3 89.7 L73.8 91.2 L71.8 91.8 L69.4 91.5 L66.8 90.7 L64.4 89.7 L62.3 89.0 L60.5 89.0 L58.8 89.9 L57.3 91.6 L55.7 93.6 L54.0 95.6 L52.1 97.1 L50.0 97.6 L47.9 97.1 L46.0 95.6 L44.3 93.6 L42.7 91.6 L41.2 89.9 L39.5 89.0 L37.7 89.0 L35.6 89.7 L33.2 90.7 L30.6 91.5 L28.2 91.8 L26.2 91.2 L24.7 89.7 L23.7 87.5 L23.2 84.9 L22.9 82.3 L22.4 80.1 L21.4 78.6 L19.9 77.6 L17.7 77.1 L15.1 76.8 L12.5 76.3 L10.3 75.3 L8.8 73.8 L8.2 71.8 L8.5 69.4 L9.3 66.8 L10.3 64.4 L11.0 62.3 L11.0 60.5 L10.1 58.8 L8.4 57.3 L6.4 55.7 L4.4 54.0 L2.9 52.1 L2.4 50.0 L2.9 47.9 L4.4 46.0 L6.4 44.3 L8.4 42.7 L10.1 41.2 L11.0 39.5 L11.0 37.7 L10.3 35.6 L9.3 33.2 L8.5 30.6 L8.2 28.2 L8.8 26.2 L10.3 24.7 L12.5 23.7 L15.1 23.2 L17.7 22.9 L19.9 22.4 L21.4 21.4 L22.4 19.9 L22.9 17.7 L23.2 15.1 L23.7 12.5 L24.7 10.3 L26.2 8.8 L28.2 8.2 L30.6 8.5 L33.2 9.3 L35.6 10.3 L37.7 11.0 L39.5 11.0 L41.2 10.1 L42.7 8.4 L44.3 6.4 L46.0 4.4 L47.9 2.9 Z' fill='none' stroke='%23000' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='50' r='29' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3C/svg%3E");
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.95em; height: 2.95em; margin: 0 .1em;
+  vertical-align: middle;
+  font-family: var(--font-display); font-weight: 700; font-size: .42em;
+  line-height: 1; letter-spacing: 0;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* the ornament is a separate layer so the number inside it is never masked */
+html.v2 .ayah-num::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--accent);
+  -webkit-mask: var(--rosette) center / 100% 100% no-repeat;
+  mask: var(--rosette) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+html.v2 .row-badge {
+  background: none !important; border: 0 !important; border-radius: 0 !important;
+  padding: 0 !important; color: var(--accent); font-size: 12px; font-weight: 600;
+  letter-spacing: 0;
+}
+html.v2 .row-badge--ok { color: var(--ok); }
+
+/* ---------- contrast: every pair clears AA ---------- */
+html.v2 { --ink-3: #636A62; }
+html.v2[data-theme="dark"] { --ink-3: #8B948C; }
+html.v2 .rail-name { color: rgba(245, 237, 221, .78); }
+html.v2 .rail-time { color: rgba(245, 237, 221, .92); }
+html.v2 .hero-eyebrow, html.v2 .hero-date { color: rgba(245, 237, 221, .70); }
+html.v2 .hero-count { color: rgba(245, 237, 221, .80); }
+html.v2 .loc-chip { color: rgba(245, 237, 221, .78); }
+html.v2 .hero-link { color: rgba(245, 237, 221, .78); }
+html.v2 .rail-item.is-next .rail-name { color: #F5EDDD; }
+
+/* ---------- rhythm: rows tighter, lists get their clearance ---------- */
+html.v2 .app { padding-bottom: calc(var(--tab-h) + 44px + env(safe-area-inset-bottom)); }
+html.v2 .row { padding: 15px 18px; }
+html.v2 .time-row { padding: 13px 18px; }
+html.v2 .settings .screen-body > *:last-child,
+html.v2 .screen-body > .foot { margin-bottom: 6px; }
+
+/* ---------- the field reads in one corner only ---------- */
+html.v2 .hero::before {
+  opacity: .035;
+  -webkit-mask-image: radial-gradient(120% 120% at 0% 0%, #000 0%, rgba(0,0,0,.35) 46%, transparent 72%);
+  mask-image: radial-gradient(120% 120% at 0% 0%, #000 0%, rgba(0,0,0,.35) 46%, transparent 72%);
+}
+
+/* ---------- wide: the two columns end together ---------- */
+@media (min-width: 1000px) {
+  html.v2 .home .screen-body { align-items: start; }
+  html.v2 .home .rows .row { padding: 17px 18px; }
+  html.v2 .home .screen-body > .foot { margin-top: 8px; }
+}
+
+/* ---------- the hero breathes: no dead band, field stays faint everywhere ---------- */
+html.v2 .hero-top { padding-bottom: 12px; }
+html.v2 .hero-body { margin-top: 14px; }
+html.v2 .hero::before {
+  opacity: .05;
+  -webkit-mask-image: radial-gradient(135% 125% at 0% 0%, #000 0%, rgba(0,0,0,.45) 58%, transparent 86%);
+  mask-image: radial-gradient(135% 125% at 0% 0%, #000 0%, rgba(0,0,0,.45) 58%, transparent 86%);
+}
+html.v2 .app { padding-bottom: calc(var(--tab-h) + 64px + env(safe-area-inset-bottom)); }
+
+/* ---------- the sky follows the prayer clock: six legible states ---------- */
+html.v2 .sky-layer[data-period="fajr"] {
+  background: radial-gradient(135% 100% at 84% -20%, rgba(146, 138, 196, .17), transparent 62%),
+              linear-gradient(160deg, #1A1D31 0%, #171A2A 55%, #0C0D16 100%);
+}
+html.v2 .sky-layer[data-period="morning"] {
+  background: radial-gradient(135% 100% at 80% -20%, rgba(230, 200, 138, .30), transparent 62%),
+              linear-gradient(160deg, #17342A 0%, #20382B 55%, #12211A 100%);
+}
+html.v2 .sky-layer[data-period="noon"] {
+  background: radial-gradient(120% 90% at 74% -22%, rgba(246, 238, 198, .38), transparent 58%),
+              linear-gradient(160deg, #123B41 0%, #091A15 56%, #040C09 100%);
+}
+html.v2 .sky-layer[data-period="afternoon"] {
+  background: radial-gradient(135% 100% at 78% -18%, rgba(216, 166, 84, .36), transparent 60%),
+              linear-gradient(160deg, #2A2A18 0%, #272414 56%, #141208 100%);
+}
+html.v2 .sky-layer[data-period="sunset"] {
+  background: radial-gradient(130% 95% at 76% -16%, rgba(228, 108, 62, .42), transparent 60%),
+              linear-gradient(160deg, #241210 0%, #251311 56%, #120807 100%);
+}
+html.v2 .sky-layer[data-period="night"] {
+  background: radial-gradient(135% 100% at 80% -18%, rgba(118, 148, 198, .18), transparent 62%),
+              linear-gradient(160deg, #070D1A 0%, #0A1226 56%, #050912 100%);
+}
+/* rail numerals: ٥ and ٠ must not read alike at rail size */
+html.v2 .rail-time { font-weight: 600; font-size: 12.5px; letter-spacing: .01em; }
+html.v2 .rail-name { font-weight: 500; }
+@media (prefers-reduced-motion: no-preference) {
+  html.v2 .hero::before { animation: fieldDrift 96s ease-in-out infinite alternate; }
+  html.v2[data-hidden="true"] .hero::before { animation-play-state: paused; }
+}
+@keyframes fieldDrift {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to   { transform: translate3d(14px, 10px, 0) rotate(4deg); }
+}
+
+/* ---------- inner screens, same system ---------- */
+/* adhkar */
+html.v2 .adhkar-progress { font-size: 11.5px; color: var(--ink-3); letter-spacing: .02em; }
+html.v2 .adhkar-progress .bar { height: 2px; background: var(--line); border-radius: 0; }
+html.v2 .adhkar-progress .bar i { background: var(--accent); border-radius: 0; }
+html.v2 .dhikr-card { padding: 26px 22px; }
+html.v2 .dhikr-rep { font-size: 11.5px; color: var(--ink-3); letter-spacing: .02em; }
+html.v2 .dhikr-text { font-size: 22px; line-height: 2.05; letter-spacing: 0; }
+html.v2 .count-btn {
+  background: none; color: var(--ink); border: 0; border-radius: 0;
+  border-top: var(--rule); border-bottom: var(--rule);
+  height: 58px; font-weight: 600; letter-spacing: .02em;
+  transition: transform var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+html.v2 .count-btn .fill {
+  inset: auto 0 0 0; height: 2px; background: var(--accent); opacity: 1;
+}
+html.v2 .count-btn:active { transform: scale(.985); }
+html.v2 .count-btn .count-num { font-size: 20px; font-variant-numeric: tabular-nums; }
+
+/* wird */
+html.v2 .wird-head-card, html.v2 .wird-page { padding: 20px; }
+html.v2 .card-title { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+html.v2 .wird-page .ayah, html.v2 .wird-page .quran { font-family: var(--font-quran); line-height: 2.45; }
+html.v2 .basmala { font-family: var(--font-quran); color: var(--ink-2); }
+html.v2 .segbar { border: var(--rule); border-radius: 999px; padding: 3px; background: var(--surface); }
+html.v2 .segbar button { border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+html.v2 .segbar button.on { background: var(--ink); color: var(--paper); }
+
+/* tasbih */
+html.v2 .tasbih-count, html.v2 .tasbih-target, html.v2 .tasbih-meta {
+  font-variant-numeric: tabular-nums; letter-spacing: 0;
+}
+html.v2 .tasbih-count { font-family: var(--font-display); }
+html.v2 .tasbih-btn { border-radius: 20px; }
+html.v2 .tasbih-ring { border-color: var(--line); }
+html.v2 .chip {
+  border: 1px solid var(--line); background: none; color: var(--ink-2);
+  border-radius: 999px; font-size: 12.5px; font-weight: 500;
+}
+html.v2 .chip.is-active { background: var(--ink); color: var(--paper); border-color: var(--ink); font-weight: 600; }
+
+/* the done card is a page, not a badge */
+html.v2 .done-card { padding: 26px 22px; text-align: center; }
+html.v2 .done-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; }
+html.v2 .done-text { font-size: 13px; color: var(--ink-2); }
+html.v2 .done-ayah { font-family: var(--font-quran); font-size: 17px; color: var(--ink-2); line-height: 2.1; }
+html.v2 .done-mark { color: var(--accent); }
+
+/* labels and counters stay bare and keep the UI face */
+html.v2 .dhikr-label {
+  background: none !important; border: 0 !important; border-radius: 0 !important;
+  padding: 0 !important; color: var(--accent); font-size: 11.5px; font-weight: 600;
+  letter-spacing: .1em;
+}
+html.v2 .tasbih-count { font-family: var(--font-ui); font-weight: 600; }
+html.v2 .hero-line { column-gap: 16px; row-gap: 4px; }
+html.v2 .hero-prayer { flex: 0 1 auto; min-width: 0; }
+html.v2 .hero-time { flex: none; }
+html.v2 .wordmark { gap: 10px; }
+html.v2 .wordmark .mark { flex: none; }
+html.v2 .reader .ayah, html.v2 .ayah { line-height: 2.5; }
+html.v2 .tab { min-height: 44px; }
+html.v2 .icon-btn { min-width: 44px; min-height: 44px; }
+html.v2 .loc-chip { min-height: 32px; }
+html.v2 .owner-socials .soc { width: 28px; height: 28px; }
+html.v2[data-theme="dark"] { --ink-2: #B4BDB5; }
+@media (min-width: 1000px) {
+  html.v2 .settings .screen-body {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 22px 26px; align-items: start;
+  }
+  html.v2 .settings .screen-body > .foot,
+  html.v2 .settings .footer-note { grid-column: 1 / -1; }
+}
+
+/* nav rows: labels stay on one line at 390 */
+html.v2 .adhkar-nav .btn { white-space: nowrap; }
+html.v2 .adhkar-nav .btn--sm { padding-inline: 13px; }
+
+/* ---------- controls: no fills, no capsules. weight, colour and a hairline ---------- */
+html.v2 .chip {
+  background: none; border: 0; border-radius: 0;
+  color: var(--ink-3); font-weight: 500; padding: 7px 2px 9px;
+  box-shadow: inset 0 -2px 0 transparent;
+}
+html.v2 .chip.is-active {
+  background: none; color: var(--ink); border: 0;
+  font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent);
+}
+html.v2 .chips { gap: 18px; }
+html.v2 .chips {
+  --fade-l: 0; --fade-r: 0;
+  -webkit-mask-image: linear-gradient(90deg,
+    transparent calc(var(--fade-l) * 1px), #000 calc(var(--fade-l) * 1px + 1px),
+    #000 calc(100% - var(--fade-r) * 1px - 1px), transparent calc(100% - var(--fade-r) * 1px));
+  mask-image: linear-gradient(90deg,
+    transparent calc(var(--fade-l) * 1px), #000 calc(var(--fade-l) * 1px + 1px),
+    #000 calc(100% - var(--fade-r) * 1px - 1px), transparent calc(100% - var(--fade-r) * 1px));
+}
+
+html.v2 .seg {
+  background: none; border: 0; border-radius: 0; padding: 0;
+  display: flex; gap: 26px; border-bottom: var(--rule);
+}
+html.v2 .seg button {
+  border-radius: 0; background: none; color: var(--ink-3);
+  font-weight: 500; padding: 10px 2px 12px; margin-bottom: -1px;
+  box-shadow: inset 0 -2px 0 transparent;
+}
+html.v2 .seg button.is-active {
+  background: none; color: var(--ink); font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+html.v2 .btn--primary {
+  background: none; color: var(--ink);
+  border: 1px solid var(--ink); border-radius: 4px;
+  box-shadow: none;
+}
+html.v2 .btn--primary:hover { background: none; color: var(--ink); border-color: var(--accent); }
+html.v2 .btn--primary:active { transform: translateY(1px); }
+html.v2 .btn--ghost { border-radius: 4px; }
+
+/* tasbih: the dial at rest, and the two facts on a grid */
+html.v2 .tasbih-dhikr { font-family: var(--font-quran); }
+html.v2 .tasbih-stage.is-zero .tasbih-count { display: none; }
+html.v2 .tasbih-stage.is-zero .tasbih-dhikr { font-size: 27px; line-height: 1.6; }
+html.v2 .tasbih-stage.is-zero .tasbih-target { color: var(--deep-ink-2); opacity: .75; }
+html.v2 .tasbih-meta {
+  display: grid; grid-template-columns: 1fr 1fr; align-items: start;
+  gap: 0; text-align: center;
+}
+html.v2 .tasbih-meta > div { display: flex; flex-direction: column; align-items: center; }
+html.v2 .tasbih-meta b { display: block; line-height: 1; }
+html.v2 .tasbih-meta span { margin-top: 6px; }
+
+/* adhkar body: room between the harakat */
+html.v2 .adhkar-body, html.v2 .dhikr-text, html.v2 .adhkar .quran { line-height: 2.75; }
+
+/* numerals that cannot be confused: ٥ is a bowl, ٠ is a dot */
+html.v2 .rail-time { font-family: var(--font-display); font-weight: 700; font-size: 13px; letter-spacing: 0; }
+html.v2 .ayah-num { font-family: var(--font-display); font-weight: 700; font-size: .42em; }
+html.v2 .ayah-num::before { background: var(--accent); }
+html.v2 .time-row .t, html.v2 .hero-time { font-variant-numeric: tabular-nums; }
+
+/* ==========================================================================
+   the sky: atmosphere, a real disc, and the sun's own track
+   ========================================================================== */
+/* the hero survives on المواقيت (and as ?card=hero): it stays the dark card */
+html.v2 .hero { --hero-pad: 18px; }
+
+html.v2 .sky { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; }
+html.v2 .sky-layer {
+  position: absolute; inset: 0; opacity: 0;
+  transition: opacity 1800ms var(--ease);
+}
+html.v2 .sky-layer.is-on { opacity: 1; }
+html.v2 .sky-vig {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 92% at 50% 34%, transparent 56%, rgba(4, 8, 7, .22) 100%);
+}
+html.v2 .sky-grain {
+  position: absolute; inset: 0; pointer-events: none; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+html.v2 .sky-band {
+  position: relative; height: 84px; overflow: hidden;
+  margin: 12px calc(var(--hero-pad, 18px) * -1) 0;
+  color: rgba(245, 237, 221, .13);
+  background: linear-gradient(180deg,
+    var(--sky-z, #0A2620) 0%, var(--sky-m, #1B4A3C) 56%, var(--sky-h, #C2CBB0) 100%);
+}
+html.v2 .sky-warm {
+  position: absolute; left: -6%; right: -6%; top: 46px; height: 22px; pointer-events: none;
+  background: radial-gradient(46% 100% at 50% 100%, var(--warm, #FFBE78) 0%, transparent 70%);
+  opacity: var(--warm-o, 0);
+  filter: blur(5px);
+}
+html.v2 .sky-arc { position: absolute; inset: 0; width: 100%; height: 84px; display: block; }
+html.v2 .sky-track { stroke-dasharray: 1 5; opacity: .38; }
+html.v2 .sky-trail { transition: opacity 2400ms linear; }
+html.v2 .sky-stars { position: absolute; inset: 0; }
+html.v2 .sky-star {
+  position: absolute; border-radius: 50%; background: #F6EFE0;
+  opacity: calc(var(--o, .5) * var(--star-f, 0));
+  transition: opacity 2800ms linear;
+}
+html.v2 .sky-sun {
+  position: absolute; width: 140px; height: 140px; margin: -70px 0 0 -70px;
+  overflow: visible;
+  transition: left 1600ms var(--ease), top 1600ms var(--ease);
+}
+html.v2 .sky-corona {
+  transform-box: fill-box; transform-origin: center;
+  transition: transform 2600ms var(--ease), opacity 2600ms linear;
+}
+html.v2 .sky-glow {
+  position: absolute; width: 150px; height: 84px; margin: -42px 0 0 -75px;
+  border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(closest-side, var(--glow, #FFF3D0) 0%, transparent 58%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 26%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 26%);
+  transform: scale(var(--flat-x, 1), var(--flat-y, 1));
+  transition: left 1600ms var(--ease), top 1600ms var(--ease),
+    opacity 2600ms linear, transform 2600ms var(--ease);
+}
+html.v2 .sky-moon {
+  position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px;
+  opacity: 0; fill: #F4EBD8;
+  filter: drop-shadow(0 0 7px rgba(244, 235, 216, .34));
+  transition: left 1600ms var(--ease), top 1600ms var(--ease), opacity 2600ms linear;
+}
+html.v2 .sky-ground {
+  position: absolute; left: 0; right: 0; top: 66px; bottom: 0;
+  border-top: 1px solid rgba(245, 237, 221, .13);
+  background: linear-gradient(180deg, rgba(6, 10, 9, .82), rgba(5, 9, 8, .97));
+}
+@media (prefers-reduced-motion: reduce) {
+  html.v2 .sky-sun, html.v2 .sky-glow, html.v2 .sky-moon, html.v2 .sky-corona,
+  html.v2 .sky-star, html.v2 .sky-layer { transition: none; }
+}
+
+/* ---------- the rail: finer, and the next prayer is a notch, not a bead ---------- */
+html.v2 .rail-dot {
+  width: 3px; height: 3px; border-radius: 50%; margin-bottom: 12px;
+  background: rgba(245, 237, 221, .16); box-shadow: none; transform: none;
+}
+html.v2 .rail-item.is-past .rail-dot { background: rgba(245, 237, 221, .10); }
+html.v2 .rail-item.is-next .rail-dot {
+  width: 1px; height: 9px; border-radius: 0; margin-bottom: 6px;
+  background: var(--accent-2); box-shadow: none; transform: none;
+}
+html.v2 .rail-item.is-past .rail-name,
+html.v2 .rail-item.is-past .rail-time { opacity: .40; }
+html.v2 .rail-item:not(.is-past):not(.is-next) .rail-name,
+html.v2 .rail-item:not(.is-past):not(.is-next) .rail-time { opacity: .58; }
+html.v2 .rail-item.is-next .rail-name { opacity: 1; }
+
+/* ---------- the countdown sits a step quieter ---------- */
+html.v2 .hero-count { font-size: 12.5px; color: rgba(245, 237, 221, .64); letter-spacing: .015em; }
+html.v2 .hero-count b {
+  font-weight: 500; color: rgba(245, 237, 221, .84);
+  font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;
+}
+
+/* the marked ayah is a tint on its own line box, never a box that grows into
+   the line above */
+/* At large sizes the justified column runs to the glass: give the reader a
+   gutter that grows a little with the type so no haraka touches the edge and
+   the marked ayah's ring has room. The wird page keeps its own padding. */
+html.v2 #readerBody > .quran {
+  padding-inline: clamp(10px, calc(var(--q-size, 26px) * 0.44), 20px);
+  padding-block: 8px 12px;
+}
+
+html.v2 .quran .ayah.is-marked {
+  background: none; border-radius: 0; box-shadow: none;
+  /* the place he came for reads in bronze, the words around it in ink:
+     no tint behind the text, no box, just the colour of the place */
+  color: var(--accent);
+}
+/* the saved place inks the rosette itself: a filled disc inside the hairline
+   ornament, the number reversed out of it. No tint behind the words. */
+html.v2 .ayah-num.is-marked { color: var(--accent); }
+html.v2 .ayah-num.is-marked::after {
+  content: ''; position: absolute; inset: 24%;
+  border: 1px solid var(--accent); border-radius: 50%;
+}
+
+/* ---------- share card ---------- */
+html.v2 .topbar-acts { display: flex; align-items: center; gap: 2px; }
+html.v2 .share-body { display: flex; flex-direction: column; align-items: center; }
+html.v2 .share-canvas {
+  height: min(44vh, 380px); width: auto;
+  border-radius: 2px;
+  background: #F7F3EA;
+}
+html.v2 .share-caption { margin-top: 14px; font-size: 12.5px; color: var(--ink-3); letter-spacing: .04em; }
+html.v2 .share-step { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 2px; }
+html.v2 .share-actions { display: flex; gap: 12px; width: 100%; margin-top: 18px; padding-bottom: 2px; }
+html.v2 .share-actions .btn { flex: 1; justify-content: center; }
+
+/* ---------- the dial card: the day as one instrument ---------- */
+html.v2 .dial-card {
+  position: relative;
+  border-radius: var(--r-xl);
+  padding: 18px 0 16px;
+  background: radial-gradient(118% 74% at 50% 44%, #FDFAF2 0%, #F7F3EA 58%, #F1EADB 100%);
+  box-shadow: inset 0 0 0 1px var(--line), var(--shadow-1);
+  --dial-bronze: #7C5C2D;
+  --dial-ring: rgba(118, 102, 80, .48);
+  --dial-day: rgba(150, 110, 60, .26);
+  --dial-trail: #B0803C;
+  --dial-glint: #D9AE6E;
+  --dial-glow: rgba(176, 128, 60, .10);
+  --dial-sun: #FFFDF6;
+  --dial-halo: #DFAE6C;
+  --dial-tick: rgba(118, 102, 80, .40);
+  --dial-tick-on: #9A6F33;
+  --dial-rim: rgba(18, 27, 22, .72);
+  --dial-on: #7C5C2D;
+  --dial-quiet: #6E766F;
+}
+html.v2[data-theme="dark"] .dial-card {
+  background: radial-gradient(118% 74% at 50% 44%, #16241D 0%, #0A1210 58%, #050A08 100%);
+  box-shadow: inset 0 0 0 1px rgba(245, 237, 221, .08), var(--shadow-2);
+  --dial-bronze: #E3BE84;
+  --dial-ring: rgba(245, 237, 221, .17);
+  --dial-day: rgba(216, 178, 122, .16);
+  --dial-trail: #DFB57E;
+  --dial-glint: #FFE3B4;
+  --dial-glow: rgba(223, 181, 126, .13);
+  --dial-sun: #FFF7E8;
+  --dial-halo: #FFE3B4;
+  --dial-tick: rgba(245, 237, 221, .24);
+  --dial-tick-on: #D8B27A;
+  --dial-rim: rgba(245, 237, 221, .64);
+  --dial-on: #E9C48C;
+  --dial-quiet: rgba(245, 237, 221, .42);
+}
+
+html.v2 .dial-wrap { position: relative; }
+html.v2 .dial-svg { display: block; width: 100%; height: auto; }
+/* the rim takes the sky's colour for this minute, and a soft light sits behind
+   the dial in the same colour so the card reads as a moment of the day rather
+   than a diagram. Both are painted once; neither animates. */
+html.v2 .dial-card .dial-svg > circle:first-of-type {
+  stroke: color-mix(in srgb, var(--dial-sky, #6E6E8E) 42%, var(--dial-ring));
+}
+html.v2 .dial-card { position: relative; isolation: isolate; }
+html.v2 .dial-card::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(58% 46% at 50% 40%,
+    color-mix(in srgb, var(--dial-sky, #6E6E8E) 14%, transparent), transparent 72%);
+}
+/* paper, not a screen: a grain that never moves (blended into the card fill, not a pseudo-element) */
+html.v2 .dial-card {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='.24'/></svg>"),
+    radial-gradient(118% 74% at 50% 44%, #FDFAF2 0%, #F7F3EA 58%, #F1EADB 100%);
+  background-size: 120px 120px, auto;
+  background-blend-mode: multiply, normal;
+}
+html.v2[data-theme="dark"] .dial-card {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='.5'/></svg>"),
+    radial-gradient(118% 74% at 50% 44%, #16241D 0%, #0A1210 58%, #050A08 100%);
+  background-size: 120px 120px, auto;
+  background-blend-mode: soft-light, normal;
+}
+html.v2 .dial-core {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+html.v2 .dial-name {
+  font-family: var(--font-display); font-weight: 700; font-size: 44px; line-height: 1;
+  color: var(--ink);
+}
+html.v2 .dial-time {
+  margin-top: 11px;
+  font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 1;
+  color: var(--dial-bronze); font-variant-numeric: tabular-nums;
+}
+html.v2 .dial-count { margin-top: 9px; font-size: 11.5px; color: var(--dial-quiet); }
+html.v2 .dial-rim { font-family: var(--font-display); font-size: 13.5px; fill: var(--dial-rim); }
+html.v2 .dial-rim.is-next { font-weight: 700; fill: var(--dial-on); }
+html.v2 .dial-fade-a { stop-color: var(--dial-trail); stop-opacity: .85; }
+html.v2 .dial-fade-b { stop-color: var(--dial-trail); stop-opacity: .26; }
+html.v2 .dial-fade-c { stop-color: var(--dial-trail); stop-opacity: 0; }
+html.v2 .dial-halo-a { stop-color: var(--dial-halo); stop-opacity: .34; }
+html.v2 .dial-halo-b { stop-color: var(--dial-halo); stop-opacity: .10; }
+html.v2 .dial-halo-c { stop-color: var(--dial-halo); stop-opacity: 0; }
+html.v2 .dial-date {
+  text-align: center; padding-bottom: 8px;
+  font-size: 11.5px; letter-spacing: .14em; color: var(--dial-quiet);
+}
+html.v2 .dial-span {
+  margin-top: 12px; text-align: center; white-space: nowrap;
+  font-size: 11.5px; letter-spacing: .03em; color: var(--dial-quiet);
+}
+html.v2 .dial-span i { font-style: normal; color: var(--dial-tick-on); margin: 0 9px; }
+html.v2 .dial-place { margin-inline-start: 10px; opacity: .74; }
+/* ---------- motion: the day draws itself once, then keeps moving ----------
+   Everything here is CSS on SVG presentation properties: no per-frame script,
+   no timer, nothing that keeps the screen awake. The card's resting state is
+   the state he approved; the entrance only travels toward it. */
+html.v2 .dial-arc, html.v2 .dial-glow {
+  stroke-dasharray: 100 100;
+  transition: d 60s linear;
+}
+/* the lived arc settles back and its last stretch carries the light, so the
+   trail dissolves into the morning rather than stopping at a hard end */
+html.v2 .dial-arc { opacity: .42; }
+html.v2 .dial-head { transition: d 60s linear; }
+html.v2 .dial-dust { fill: var(--dial-tick-on); opacity: .3; }
+html.v2[data-theme="dark"] .dial-dust { opacity: .5; }
+html.v2 .dial-ahead { transition: d 60s linear; }
+html.v2 .dial-sun-g { offset-distance: 100%; offset-rotate: 0deg; }
+
+@keyframes dialArcDraw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes dialSunRide { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes dialAheadIn { from { opacity: 0; } to { opacity: 1; } }
+/* a spring, not a tween: it overshoots a hair and settles, which is what the
+   eye reads as something arriving rather than something sliding into place */
+@keyframes dialCoreIn {
+  0%   { opacity: 0; transform: translateY(8px) scale(.972); }
+  62%  { opacity: 1; transform: translateY(-1.2px) scale(1.004); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes dialHeadIn { from { opacity: 0; } to { opacity: 1; } }
+
+html.v2 .dial-card.is-enter .dial-arc,
+html.v2 .dial-card.is-enter .dial-glow { animation: dialArcDraw 1.4s cubic-bezier(.24, .78, .22, 1) both; }
+html.v2 .dial-card.is-enter .dial-sun-g { animation: dialSunRide 1.4s cubic-bezier(.24, .78, .22, 1) both; }
+html.v2 .dial-card.is-enter .dial-ahead { animation: dialAheadIn .9s ease-out 1.12s both; }
+html.v2 .dial-card.is-enter .dial-head { animation: dialHeadIn .5s ease-out 1.1s both; }
+html.v2 .dial-card.is-enter .dial-name,
+html.v2 .dial-card.is-enter .dial-time,
+html.v2 .dial-card.is-enter .dial-count { animation: dialCoreIn .62s cubic-bezier(.22, 1.18, .3, 1) 1.34s both; }
+
+/* the light that travels the lived part of the day, and the sun's own breath */
+@keyframes dialGlint {
+  0%   { stroke-dashoffset: 0; opacity: 0; }
+  12%  { opacity: .58; }
+  62%  { opacity: .44; }
+  100% { stroke-dashoffset: -100; opacity: 0; }
+}
+html.v2 .dial-glint { stroke-dasharray: 14 86; stroke-dashoffset: 0; opacity: 0; }
+html.v2 .dial-card:not(.is-enter) .dial-glint { animation: dialGlint 9s linear 2.4s infinite; }
+
+@keyframes dialHaloBreath {
+  0%, 100% { transform: scale(1); opacity: .9; }
+  50%      { transform: scale(1.14); opacity: 1; }
+}
+html.v2 .dial-halo { transform-box: fill-box; transform-origin: center; animation: dialHaloBreath 9s ease-in-out 2.4s infinite; }
+
+/* a prayer arrives: one soft bronze pulse at the card's edge, the type
+   cross-fades, nothing else moves */
+html.v2 .dial-card::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--dial-tick-on); opacity: 0; pointer-events: none;
+}
+@keyframes dialPulse { 0% { opacity: 0; } 30% { opacity: .55; } 100% { opacity: 0; } }
+html.v2 .dial-card.is-change::after { animation: dialPulse 1.4s ease-out both; }
+html.v2 .dial-card.is-change .dial-name,
+html.v2 .dial-card.is-change .dial-time,
+html.v2 .dial-card.is-change .dial-count { animation: dialCoreIn .58s cubic-bezier(.22, 1.18, .3, 1) both; }
+
+/* nothing above survives a phone that asked for less motion: every piece is
+   already sitting in its final state, so killing the animations is the whole fix */
+@media (prefers-reduced-motion: reduce) {
+  html.v2 .dial-card, html.v2 .dial-card * { animation: none !important; transition: none !important; }
+  html.v2 .dial-glint { opacity: 0 !important; }
+  html.v2 .dial-sun-g { offset-distance: 100% !important; }
+  html.v2 .dial-card::after { opacity: 0 !important; }
+}
+
+html.v2 .dial-place::before { content: '·'; margin-inline-end: 10px; opacity: .7; }
+
+/* ---------- وصلة: the scan screen ---------- */
+html.v2 .scan .screen-body { gap: 20px; }
+html.v2 .scan-intro {
+  font-size: 14.5px; line-height: 1.85; color: var(--ink-2); margin: 0; max-width: 34em;
+}
+html.v2 .scan-card { text-decoration: none; color: inherit; display: block; }
+html.v2 .scan-stage { display: block; }
+html.v2 .scan-pick {
+  width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 34px 20px; background: none; color: var(--ink);
+  border: 1px dashed var(--line-2, var(--line)); border-radius: 14px;
+}
+html.v2 .scan-pick:active { background: var(--paper-2, rgba(0,0,0,.02)); }
+html.v2 .scan-pick-icon svg { width: 30px; height: 30px; fill: none; stroke: var(--ink-3); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+html.v2 .scan-pick-label { font-family: var(--font-display); font-size: 19px; font-weight: 700; }
+html.v2 .scan-pick-sub { font-size: 12.5px; color: var(--ink-3); }
+html.v2 .scan-shot { width: 100%; height: auto; display: block; border-radius: 4px; opacity: .96; transition: max-height .4s ease; max-height: 2000px; }
+html.v2 .scan-stage.is-done .scan-shot { max-height: 190px; object-fit: cover; object-position: center 22%; }
+@media (prefers-reduced-motion: reduce) { html.v2 .scan-shot { transition: none; } }
+html.v2 .scan-progress { height: 1px; background: var(--line); overflow: hidden; }
+html.v2 .scan-progress i { display: block; height: 100%; width: 0; background: var(--accent, var(--ink)); transition: width .35s ease; }
+html.v2 .scan-status { font-size: 13px; color: var(--ink-3); margin: 0; }
+html.v2 .scan-verdict { display: grid; gap: 10px; justify-items: start; padding: 4px 0 2px; }
+html.v2 .scan-verdict-title { font-family: var(--font-display); font-size: 19px; font-weight: 700; }
+html.v2 .scan-verdict-text { font-size: 14px; line-height: 1.8; color: var(--ink-2); max-width: 34em; }
+html.v2 .scan-found { display: grid; gap: 14px; padding-top: 4px; border-top: 1px solid var(--line); text-align: right; }
+html.v2 .scan-found-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 18px; }
+html.v2 .scan-found-surah { margin: 0; font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+html.v2 .scan-found-page { font-family: var(--font-display); font-size: 26px; font-weight: 700; }
+html.v2 .scan-found-tag { font-size: 13px; color: var(--ink-3); }
+html.v2 .scan-found-range { margin: 0; font-size: 16px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+html.v2 .scan-found-note { margin: 0; font-size: 13px; line-height: 1.8; color: var(--ink-3); }
+html.v2 .scan-found-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; }
+html.v2 .scan-found-acts .btn { width: 100%; }
+html.v2 .scan-fine { font-size: 12px; line-height: 1.8; color: var(--ink-3); margin: 0; max-width: 34em; }
+@media (min-width: 720px) {
+  html.v2 .scan .screen-body { max-width: 620px; }
+  html.v2 .scan-found-text { font-size: 27px; }
+}
+
+/* ==========================================================================
+   controls: one radius, one hairline, one icon weight
+   nothing is filled, nothing is a capsule: a soft corner, a rule, and weight
+   ========================================================================== */
+html.v2 {
+  --r-btn: 15px;
+  --r-btn-sm: 13px;
+}
+html.v2 .btn {
+  border-radius: var(--r-btn);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+html.v2 .btn--sm { border-radius: var(--r-btn-sm); font-weight: 600; }
+html.v2 .btn--primary {
+  border: 1px solid var(--ink); border-radius: var(--r-btn);
+  color: var(--ink); background: none;
+}
+html.v2 .btn--primary:hover { border-color: var(--accent); color: var(--ink); }
+html.v2 .btn--ghost {
+  border: 1px solid var(--line); border-radius: var(--r-btn);
+  color: var(--ink-2); background: none;
+}
+html.v2 .btn--ghost:hover { border-color: var(--ink-3); color: var(--ink); }
+html.v2 .btn--sm.btn--primary,
+html.v2 .btn--sm.btn--ghost { border-radius: var(--r-btn-sm); }
+html.v2 .btn:active { transform: translateY(1px); }
+html.v2 .btn[disabled] { opacity: .42; }
+html.v2 .count-btn { border-radius: 16px; }
+
+/* icons: one optical weight at every size, and a heavier stroke only for state */
+html.v2 .btn svg { width: 18px; height: 18px; stroke-width: 1.5; }
+html.v2 .btn--sm svg { width: 17px; height: 17px; stroke-width: 1.6; }
+html.v2 .tab svg { width: 21px; height: 21px; stroke-width: 1.5; }
+html.v2 .tab.is-active svg { stroke-width: 1.9; }
+html.v2 .icon-btn svg { width: 20px; height: 20px; stroke-width: 1.5; }
+html.v2 .row-icon, html.v2 .row-icon svg { width: 19px; height: 19px; }
+html.v2 .row-icon svg { stroke-width: 1.45; }
+html.v2 .loc-chip svg, html.v2 .foot-fact svg, html.v2 .foot-mark svg { stroke-width: 1.5; }
+
+/* a focus ring for the keyboard, never for the thumb */
+html.v2 .btn:focus-visible,
+html.v2 .icon-btn:focus-visible,
+html.v2 .tab:focus-visible,
+html.v2 .chip:focus-visible,
+html.v2 .seg button:focus-visible,
+html.v2 .count-btn:focus-visible,
+html.v2 .row:focus-visible,
+html.v2 .ayah-num:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* soft edges on the things that hold a picture or a message */
+html.v2 .scan-shot { border-radius: 12px; }
+html.v2 .scan-drop { border-radius: 14px; }
+html.v2 .sheet { border-radius: 22px 22px 0 0; }
+html.v2 .toast {
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-2);
+  padding: 12px 16px;
+  font-weight: 600;
+}
+html.v2[data-theme="dark"] .toast {
+  background: var(--surface-2); border-color: rgba(245, 237, 221, .14); color: var(--ink);
+}
+
+/* ---------- وصلة paused: a notice, not a broken button ---------- */
+html.v2 .scan-paused { display: grid; gap: 14px; padding: 6px 0 2px; }
+html.v2 .scan-paused-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; }
+html.v2 .scan-paused-text { font-size: 14.5px; line-height: 1.9; color: var(--ink-2); margin: 0; max-width: 34em; }
+html.v2 .scan-paused .btn { justify-self: start; margin-top: 4px; }
+
+/* ---------- the qibla compass: a needle that answers to the phone ---------- */
+html.v2 .qibla { display: grid; gap: 18px; justify-items: center; text-align: center; padding: 22px 18px 24px; }
+html.v2 .qibla-dial { position: relative; width: 196px; height: 196px; }
+html.v2 .qibla-rose {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 1px solid var(--line);
+  background: radial-gradient(70% 70% at 50% 34%, var(--surface), var(--paper-2, var(--surface)));
+  transform: rotate(var(--h, 0deg));
+  transition: transform .18s linear;
+}
+html.v2 .qibla-card {
+  position: absolute; font-family: var(--font-display); font-size: 13px; font-weight: 700;
+  color: var(--ink-3); letter-spacing: 0;
+}
+html.v2 .qibla-card--n { top: 6px; left: 50%; transform: translateX(-50%); color: var(--accent); }
+html.v2 .qibla-card--s { bottom: 6px; left: 50%; transform: translateX(-50%); }
+html.v2 .qibla-card--e { right: 8px; top: 50%; transform: translateY(-50%); }
+html.v2 .qibla-card--w { left: 8px; top: 50%; transform: translateY(-50%); }
+html.v2 .qibla-needle {
+  position: absolute; inset: 0; transform: rotate(var(--n, 0deg));
+  transition: transform .18s linear;
+}
+html.v2 .qibla-needle::before {
+  content: ''; position: absolute; left: 50%; top: 50%;
+  width: 2px; height: 74px; margin-left: -1px; margin-top: -74px;
+  background: linear-gradient(180deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 34%, transparent) 100%);
+  border-radius: 2px;
+}
+html.v2 .qibla-needle::after {
+  content: ''; position: absolute; left: 50%; top: 50%;
+  width: 0; height: 0; margin-left: -5px; margin-top: -84px;
+  border-left: 5px solid transparent; border-right: 5px solid transparent;
+  border-bottom: 9px solid var(--accent);
+}
+html.v2 .qibla-hub {
+  position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%; background: var(--ink); opacity: .55;
+}
+html.v2 .qibla-text { display: grid; gap: 4px; justify-items: center; }
+html.v2 .qibla-deg small { font-size: 11.5px; font-weight: 500; color: var(--ink-3); }
+html.v2 .qibla-state { margin: 2px 0 0; font-size: 12.5px; line-height: 1.75; color: var(--ink-3); max-width: 26em; }
+html.v2 .qibla-state[data-kind="live"] { color: var(--accent); }
+html.v2 .qibla-state[data-kind="calibrate"] { color: var(--ink-2); }
+html.v2 .qibla .btn { margin-top: 8px; }
+html.v2 .qibla { padding-bottom: 26px; }
+html.v2 .qibla-note { font-size: 11.5px; line-height: 1.75; color: var(--ink-3); margin: 6px 0 0; max-width: 30em; }
+
+/* ---------- qibla: the four points spelled out, and an honest unknown north ---------- */
+html.v2 .qibla-card { font-size: 10.5px; font-weight: 600; letter-spacing: .02em; }
+html.v2 .qibla-card--n { top: 9px; }
+html.v2 .qibla-card--s { bottom: 9px; }
+html.v2 .qibla-card--e { right: 11px; }
+html.v2 .qibla-card--w { left: 11px; }
+
+/* no live heading, no needle: a stopped needle parked on north next to a 136°
+   bearing invites exactly the wrong reading */
+html.v2 .qibla-needle { display: none; }
+html.v2 .qibla-dial[data-north="known"] .qibla-needle { display: block; }
+html.v2 .qibla-dial[data-north="unknown"] .qibla-card { display: none; }
+
+/* [hidden] must beat the button's own display */
+html.v2 [hidden] { display: none !important; }
+
+/* وصلہ card: a name, what it does, and its honest state */
+html.v2 .read-state { margin-top: 5px; font-size: 11.5px; font-weight: 600; color: var(--accent); }
+
+/* ---------- settings: sections, a readable value, a chooser on a hairline ---------- */
+html.v2 .set-sec { margin-bottom: 20px; }
+html.v2 .set-label {
+  display: flex; align-items: center; gap: 10px;
+  margin: 0 2px 10px; font-size: 11.5px; font-weight: 600; letter-spacing: .1em;
+  color: var(--accent-ink, var(--accent));
+}
+html.v2 .set-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+html.v2 .set-card { padding: 0; overflow: hidden; }
+html.v2 .set-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto 14px; align-items: center;
+  gap: 10px; width: 100%; padding: 15px 18px; background: none; border: 0;
+  border-top: 1px solid var(--line-2); color: inherit; text-align: start;
+  font-family: var(--font-ui); cursor: pointer;
+}
+html.v2 .set-card > .set-row:first-child, html.v2 .set-card > .set-choose:first-child { border-top: 0; }
+html.v2 .set-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+html.v2 .set-title { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+html.v2 .set-note { font-size: 11.5px; color: var(--ink-2); line-height: 1.5; }
+html.v2 .set-val {
+  font-size: 12.5px; font-weight: 600; color: var(--accent);
+  text-align: end; max-width: 148px; line-height: 1.4;
+}
+html.v2 .set-chev { display: flex; align-items: center; justify-content: flex-end; color: var(--ink-3); }
+html.v2 .set-chev svg { width: 14px; height: 14px; stroke-width: 1.5; }
+html.v2 .set-choose { padding: 15px 18px; border-top: 1px solid var(--line-2); }
+html.v2 .set-opts { display: flex; margin-top: 11px; }
+html.v2 .set-opt {
+  flex: 1 1 0; min-width: 0; padding: 0 2px 8px; background: none; border: 0;
+  font-family: var(--font-ui); font-size: 13px; font-weight: 500; color: var(--ink-3);
+  cursor: pointer; position: relative; transition: color .18s;
+  font-feature-settings: "tnum" 1;
+}
+html.v2 .set-opt + .set-opt { border-inline-start: 1px solid var(--line-2); }
+html.v2 .set-opt.is-on { color: var(--accent); font-weight: 700; }
+html.v2 .set-opt.is-on::after {
+  content: ""; position: absolute; inset-inline: 24%; bottom: 0; height: 2px;
+  border-radius: 2px; background: var(--accent-2);
+}
+html.v2 .set-opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+html.v2 .set-row--quiet .set-title { font-weight: 500; color: var(--ink-2); }
+html.v2 .set-about { padding: 18px 18px 16px; }
+html.v2 .set-brand { display: flex; align-items: baseline; gap: 10px; }
+html.v2 .set-brand-name { font-family: var(--font-display); font-size: 27px; font-weight: 700; color: var(--ink); line-height: 1; }
+html.v2 .set-brand-latin { font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+html.v2 .set-para { margin: 11px 0 0; font-size: 12.5px; line-height: 1.85; color: var(--ink-2); }
+html.v2 .set-src { margin-top: 15px; border-top: 1px solid var(--line-2); }
+html.v2 .set-src-row {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding: 10px 0; border-bottom: 1px solid var(--line-2);
+  font-size: 11.5px; color: var(--ink-2); text-decoration: none;
+}
+html.v2 .set-src-row b { font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
+html.v2 .set-src-row span { font-size: 11.5px; color: var(--accent); text-align: end; }
+html.v2 .set-fine { margin: 12px 0 0; font-size: 11.5px; line-height: 1.7; color: var(--ink-2); }
+
+/* the accent as text on paper, dark enough to read */
+html.v2 { --accent-ink: #7A5A2C; }
+html.v2[data-theme="dark"] { --accent-ink: #C9A567; }
+
+/* ---------- share preview: a tall card keeps a readable width ---------- */
+html.v2 .share-view { width: 100%; display: flex; justify-content: center; align-items: flex-start; }
+html.v2 .share-view.is-tall {
+  max-height: min(46vh, 420px); overflow-y: auto; overscroll-behavior: contain;
+  border-radius: 2px; -webkit-overflow-scrolling: touch;
+}
+html.v2 .share-view.is-tall .share-canvas { height: auto; width: min(100%, 300px); }
+html.v2 .share-dim { margin-top: 6px; font-size: 11.5px; color: var(--ink-2); text-align: center; }
+
+/* ---------- share sheet: read the card before you share it ---------- */
+html.v2 .share-target { margin-bottom: 12px; font-size: 13px; font-weight: 600; color: var(--accent-ink, var(--accent)); text-align: center; }
+html.v2 .share-view { width: 100%; display: flex; justify-content: center; align-items: flex-start; }
+html.v2 .share-view.is-tall {
+  max-height: min(60vh, 520px); overflow-y: auto; overscroll-behavior: contain;
+  border-radius: 2px; -webkit-overflow-scrolling: touch;
+}
+html.v2 .share-view.is-tall .share-canvas { flex: none; height: auto; width: min(100%, 330px); }
+html.v2 .share-view.is-expanded { max-height: 76vh; }

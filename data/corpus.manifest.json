@@ -1,0 +1,25 @@
+{
+ "source": "https://api.alquran.cloud/v1/quran/ar.uthmani",
+ "crosscheck": "https://api.quran.com/api/v4/quran/verses/uthmani",
+ "built": "2026-12-06T06:13:16.693Z",
+ "ayahs": 6236,
+ "surahs": 114,
+ "pages": 604,
+ "letters": 324732,
+ "sha256_16": "65926b11963ea257",
+ "skeleton_map": {
+  "أ": "ا",
+  "إ": "ا",
+  "آ": "ا",
+  "ٱ": "ا",
+  "ى": "ي",
+  "ی": "ي",
+  "ة": "ه",
+  "ۃ": "ه",
+  "ە": "ه",
+  "ؤ": "و",
+  "ئ": "ي",
+  "ء": "",
+  "ک": "ك"
+ }
+}
