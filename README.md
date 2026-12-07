@@ -2,7 +2,7 @@
 
 An Arabic prayer-times, Quran and adhkar web app that installs on your phone and keeps working offline.
 
-Akama is a static progressive web app: prayer times and qibla for your location, the full Uthmani mushaf, morning and evening adhkar, a daily wird, a tasbih counter, and **Wasla (وصلة)**, which reads a photo of a page from your own printed mushaf and opens that page and its verses in the app. There are no ads and no build step.
+Akama is a static progressive web app: prayer times and qibla for your location, the full Uthmani mushaf, morning and evening adhkar, a daily wird, a tasbih counter, and **Wasla (وصلة)**, which reads a photo of a page from your own printed mushaf and opens that page in the app. There are no ads and no build step.
 
 Live: <https://akama-app.surge.sh/>
 
@@ -72,7 +72,7 @@ Bump `VERSION` in `sw.js` before each deploy so browsers drop the old cache.
 
 ## بالعربية
 
-تطبيق ويب عربي (PWA) للصلاة والقرآن والذكر: مواقيت الصلاة والقبلة، المصحف الكريم بالرسم العثماني، أذكار الصباح والمساء، الورد اليومي، المسبحة، و«وصلة»: تصوّر صفحة من مصحفك فيقرأها التطبيق ويعرف صفحتها والآيات اللي فيها ويفتحها لك.
+تطبيق ويب عربي (PWA) للصلاة والقرآن والذكر: مواقيت الصلاة والقبلة، المصحف الكريم بالرسم العثماني، أذكار الصباح والمساء، الورد اليومي، المسبحة، و«وصلة»: تصوّر صفحة من مصحفك فيقرأها التطبيق ويعرف صفحتها ويفتحها لك.
 
 ## ما يستخدمه
 
