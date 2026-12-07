@@ -95,12 +95,34 @@ function toBlob(canvas) {
   });
 }
 
-/* PAUSED. Independent QA found a real print scan answered as the wrong
-   passage: a Madani page accepted as 1:7 upright, as 28:82 upside down and as
-   85:13 sideways, with dark and blurred captures accepted wrong as well. The
-   scanner is off until it has a defensible pass against independent print
-   scans. Nothing else in the app depends on it, and the saved place in the
-   reader is untouched. */
+/* ON, and gated.
+
+   Independent QA of an earlier build found a real print scan answered as the
+   wrong passage: a Madani page accepted as 1:7 upright, as 28:82 upside down
+   and as 85:13 sideways, with dark and blurred captures accepted wrong as well.
+   That is the failure this scanner is built to avoid, so the answer path now
+   has to clear four gates before it names anything, and refusing is a normal
+   outcome:
+
+     1. the photograph itself has to be readable: a contrast-normalised
+        Laplacian sharpness score (MIN_SHARPNESS in js/match.js) is taken
+        before any text is matched, and a soft capture is refused there;
+     2. the read has to be substantial: under 55 recognised words is refused
+        as a thin read, because a rotated or badly read frame can still produce
+        a plausible-looking alignment;
+     3. a page that does not carry the surah that was read is treated as a
+        contradiction and never shown;
+     4. only then do the alignment numbers decide, on word order and on
+        similarity, and below either floor the answer is "I could not read
+        this page" rather than a guess.
+
+   The turn-and-retry path is narrow for the same reason: a page is only tried
+   a quarter turn round when the upright read produced words that fail to
+   align, never when the upright read was simply unreadable.
+
+   No accuracy rate is claimed here. The regression fixtures in
+   tests/match.test.mjs carry the only measured numbers, and one fixture
+   (d524) is a known wrong answer that is recorded rather than hidden. */
 export const SCAN_PAUSED = false;
 
 function renderPaused(root) {
@@ -124,7 +146,7 @@ export function render(root) {
   <div class="screen scan">
     ${topbar({ title: 'وصلة', sub: 'صفحة من مصحفك، إلى مكانها هنا', back: true })}
     <div class="screen-body">
-      <p class="scan-intro">صوّر صفحة من المصحف اللي بتقرأ فيه. أقرأ كلماتها وأعرف السورة والآية، وأوريك المكان قبل ما ألمسه. الكتاب اللي في إيدك مش لازم يكون بنفس ترتيب الصفحات اللي هنا.</p>
+      <p class="scan-intro">صوّر صفحة من المصحف اللي بتقرأ فيه. أقرأ كلماتها وأعرف السورة، وأوريك المكان قبل ما ألمسه. الكتاب اللي في إيدك مش لازم يكون بنفس ترتيب الصفحات اللي هنا.</p>
 
       <div class="scan-stage" id="stage">
         <button class="scan-pick" data-act="pick">
