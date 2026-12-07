@@ -43,7 +43,6 @@ export function renderList(root) {
           <div>
             <div class="read-surah">وصلة</div>
             <div class="read-meta">صوّر صفحة من مصحفك ويقرأها ويوصلك بموضعك</div>
-            <div class="read-state">شغّالة · تقراها وتفتح صفحتها في المصحف</div>
           </div>
           <span class="row-end">${icon('camera', 'chev')}</span>
         </div>
