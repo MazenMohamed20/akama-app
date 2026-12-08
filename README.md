@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/MazenMohamed20/MazenMohamed20/main/assets/2-repo-akama-app.png" alt="akama-app" width="100%">
+  <img src="https://raw.githubusercontent.com/MazenMohamed20/MazenMohamed20/main/assets/19-repo-akama-app.png" alt="akama-app" width="100%">
 </p>
 
 <p align="center">
@@ -132,4 +132,5 @@ fonts/                Amiri وIBM Plex Sans Arabic (woff2)
 ## مصادر الطرف الثالث
 
 `vendor/tesseract/` و`fonts/` ملفات طرف ثالث، ولكل منها ترخيصه الأصلي؛ راجع المصدر قبل إعادة التوزيع.
+
 
