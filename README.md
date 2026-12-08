@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/MazenMohamed20/MazenMohamed20/main/assets/2-repo-akama-app.png" alt="akama-app" width="100%">
+</p>
+
 # Akama (أكمة)
 
 An Arabic prayer-times, Quran and adhkar web app that installs on your phone and keeps working offline.
@@ -124,3 +128,4 @@ fonts/                Amiri وIBM Plex Sans Arabic (woff2)
 ## مصادر الطرف الثالث
 
 `vendor/tesseract/` و`fonts/` ملفات طرف ثالث، ولكل منها ترخيصه الأصلي؛ راجع المصدر قبل إعادة التوزيع.
+
