@@ -1,6 +1,6 @@
 /* أكمة service worker: shell cache-first, API network-first with offline fallback. */
 
-const VERSION = 'akama-v86';
+const VERSION = 'akama-v87';
 const SHELL = [
   './',
   'index.html',
