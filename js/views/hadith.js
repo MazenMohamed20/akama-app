@@ -25,6 +25,9 @@ const T = {
     retry: 'إعادة المحاولة',
     empty: 'لا توجد أحاديث في هذا الباب',
     hadith: 'حديث',
+    notFound: 'الحديث غير موجود',
+    notFoundNote: 'الرقم اللي في الرابط ده مش موجود في الموسوعة. اختار حديث تاني من القائمة.',
+    back: 'رجوع للأحاديث',
   },
   en: {
     browse: 'Hadiths',
@@ -38,6 +41,9 @@ const T = {
     retry: 'Try again',
     empty: 'No hadiths in this category',
     hadith: 'Hadith',
+    notFound: 'Hadith not found',
+    notFoundNote: 'The number in this link is not in the collection. Pick another hadith from the list.',
+    back: 'Back to the hadiths',
   },
 };
 
@@ -253,8 +259,22 @@ export function renderOne(root, params) {
       body.innerHTML = `${hadithCard(item)}${sections(item, t)}`;
       document.title = `${item.title.slice(0, 60)} · ${HE.SOURCE}`;
     })
-    .catch(() => {
+    .catch((err) => {
       if (!body.isConnected) return;
+      /* A hadith number that does not exist answers 404, and no retry can ever
+         turn that into a hadith. It gets its own message and a way back; only a
+         real failure keeps the retry button. */
+      const why = String((err && err.message) || '');
+      if (/HTTP 404|no hadith/i.test(why)) {
+        body.innerHTML = `<div class="state">
+        <div class="state-icon">${icon('info')}</div>
+        <div class="state-title">${t.notFound}</div>
+        <div class="state-text">${t.notFoundNote}</div>
+        <button class="btn btn--ghost btn--sm" data-act="back">${t.back}</button>
+      </div>`;
+        body.querySelector('[data-act="back"]')?.addEventListener('click', () => { location.hash = '#/hadith'; });
+        return;
+      }
       body.innerHTML = `<div class="state">
         <div class="state-icon">${icon('info')}</div>
         <div class="state-title">${t.failed}</div>
