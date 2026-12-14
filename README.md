@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="18-akama-home.png" alt="Akama home screen: prayer times for the day" width="320">
+  <img src="akama-home.png" alt="Akama home screen: prayer times for the day" width="320">
 </p>
 
 # Akama (أكمة)
@@ -73,6 +73,7 @@ Bump `VERSION` in `sw.js` before each deploy so browsers drop the old cache.
 
 ## Status and notes
 
+- Live at <https://akama-app.surge.sh/> and being prepared for Google Play.
 - Wasla accuracy depends on photo quality and has not been benchmarked in this repository; only the regression fixtures in `tests/` are included.
 - `vendor/tesseract/` and `fonts/` are third-party files with their own licences. Check them before redistributing.
 
@@ -132,5 +133,6 @@ fonts/                Amiri وIBM Plex Sans Arabic (woff2)
 ## مصادر الطرف الثالث
 
 `vendor/tesseract/` و`fonts/` ملفات طرف ثالث، ولكل منها ترخيصه الأصلي؛ راجع المصدر قبل إعادة التوزيع.
+
 
 
