@@ -594,8 +594,14 @@ svg { display: block; }
   backdrop-filter: blur(18px);
   border-top: 1px solid var(--line);
 }
-.reader-bar .btn { flex: 1; }
+.reader-bar .btn { flex: 1; min-width: 0; white-space: nowrap; }
 .reader-bar .btn--icon { flex: none; width: 46px; padding: 0; }
+/* Narrow phones (360dp and below): keep the two labels on one line by tightening
+   the bar's padding and gap rather than shrinking the type. */
+@media (max-width: 380px) {
+  .reader-bar { gap: 6px; padding-left: 10px; padding-right: 10px; }
+  .reader-bar .btn:not(.btn--icon) { padding-left: 10px; padding-right: 10px; }
+}
 
 /* ---------- 12. adhkar ---------- */
 .dhikr-wrap { display: flex; flex-direction: column; gap: 12px; }
