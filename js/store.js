@@ -18,6 +18,10 @@ export const DEFAULT_SETTINGS = {
   wirdSize: 4,
   quranSize: 26,
   cityMode: 'auto',   // auto | manual
+  translation: '',       // QuranEnc translation key; '' = Arabic text only
+  translationName: '',   // its Arabic title, so the settings row can name it
+  hadithLang: 'ar',      // HadeethEnc language: ar | en
+  hadithCat: '5',        // HadeethEnc category id the hadith screen opens on
 };
 
 export const state = {

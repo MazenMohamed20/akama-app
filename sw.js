@@ -1,6 +1,6 @@
 /* أكمة service worker: shell cache-first, API network-first with offline fallback. */
 
-const VERSION = 'akama-v87';
+const VERSION = 'akama-v88';
 const SHELL = [
   './',
   'index.html',
@@ -12,11 +12,14 @@ const SHELL = [
   'js/util.js',
   'js/store.js',
   'js/api.js',
+  'js/quranenc.js',
+  'js/hadeethenc.js',
   'js/prayer.js',
   'js/ui.js',
   'js/views/home.js',
   'js/views/prayer.js',
   'js/views/quran.js',
+  'js/views/hadith.js',
   'js/views/adhkar.js',
   'js/views/wird.js',
   'js/views/tasbih.js',
@@ -29,6 +32,7 @@ const SHELL = [
   'data/cities.js',
   'data/adhkar.js',
   'data/corpus.js',
+  'data/hadith-ids.js',
   'fonts/AmiriQuran-400-arabic.woff2',
   'fonts/Amiri-700-arabic.woff2',
   'fonts/Amiri-400-arabic.woff2',
@@ -44,7 +48,10 @@ const SHELL = [
   'manifest.webmanifest',
 ];
 
-const API_HOSTS = ['api.aladhan.com', 'api.alquran.cloud', 'api.quran.com', 'nominatim.openstreetmap.org'];
+const API_HOSTS = [
+  'api.aladhan.com', 'api.alquran.cloud', 'api.quran.com', 'nominatim.openstreetmap.org',
+  'quranenc.com', 'hadeethenc.com',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {

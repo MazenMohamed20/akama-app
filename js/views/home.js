@@ -7,6 +7,7 @@ import { themeToggleButton, locationSheet } from '../ui.js';
 import { SURAHS } from '../../data/surahs.js';
 import { BRAND } from '../brand.js';
 import { footerHtml } from './footer.js';
+import { dailyCard, hydrateDaily } from './hadith.js';
 import { skyHtml, skyUpdate } from '../sky.js';
 
 /* Where the day has got to, on the rail's own scale. The six columns are evenly
@@ -304,6 +305,8 @@ export function render(root) {
         </button>
       </section>
 
+      ${dailyCard()}
+
       <p class="footer-note">
         المواقيت بطريقة ${METHODS[state.settings.method]?.name || 'الهيئة المصرية العامة للمساحة'}${foreign ? ' · بتوقيت المكان المختار' : ''}
       </p>
@@ -359,6 +362,7 @@ export function render(root) {
   });
 
   skyUpdate(root, times);
+  hydrateDaily(root);
 
   return { update };
 }

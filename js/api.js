@@ -13,7 +13,7 @@ import { storage, normalizeAr } from './util.js';
 
 const TIMEOUT = 9000;
 
-async function fetchJSON(url, ms = TIMEOUT) {
+export async function fetchJSON(url, ms = TIMEOUT) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), ms);
   try {

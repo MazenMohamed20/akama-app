@@ -16,7 +16,7 @@ const RULE = '#C09A5B';
 const FRAME = '#E4DAC6';
 const FRAME2 = '#F2ECDF';
 const MUTE = '#8B928A';
-const SITE = 'akama-app.surge.sh';
+const SITE = 'velqora-b1r.pages.dev/akama/app';
 
 const AYAH_FONT = '"Amiri Quran", "Amiri", serif';
 const DISPLAY_FONT = '"Amiri", "Times New Roman", serif';

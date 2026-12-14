@@ -4,6 +4,7 @@ import { state, setSetting, resetAllProgress } from '../store.js';
 import { METHODS } from '../prayer.js';
 import { toAr, icon, toast, sheet, h } from '../util.js';
 import { topbar, locationSheet, methodSheet, schoolSheet } from '../ui.js';
+import { translationSheet } from './quran.js';
 import { BRAND } from '../brand.js';
 
 const THEME_OPTS = [
@@ -86,6 +87,12 @@ export function render(root) {
             options: WIRD_OPTS.map((n) => ({ value: n, label: toAr(n) })),
             value: s.wirdSize,
           })}
+          ${row({
+            act: 'translation',
+            title: 'ترجمة المصحف',
+            note: 'تُعرض تحت كل آية مع اسم الترجمة وإصدارها · QuranEnc.com',
+            value: s.translationName || 'بدون',
+          })}
           ${choose({
             group: 'quranSize',
             title: 'حجم خط المصحف',
@@ -153,11 +160,16 @@ export function render(root) {
               <b>المواقيت والتاريخ الهجري</b><span>Aladhan</span></a>
             <a class="set-src-row" href="https://alquran.cloud" target="_blank" rel="noopener">
               <b>النص القرآني</b><span>AlQuran Cloud · Quran.com</span></a>
+            <a class="set-src-row" href="https://quranenc.com" target="_blank" rel="noopener">
+              <b>ترجمات معاني القرآن</b><span>QuranEnc.com</span></a>
+            <a class="set-src-row" href="https://hadeethenc.com" target="_blank" rel="noopener">
+              <b>الأحاديث وشرحها</b><span>HadeethEnc.com</span></a>
             <a class="set-src-row" href="https://www.openstreetmap.org" target="_blank" rel="noopener">
               <b>أسماء الأماكن</b><span>OpenStreetMap</span></a>
             <div class="set-src-row">
               <b>الخطوط</b><span>Amiri · IBM Plex Sans Arabic</span></div>
           </div>
+          <p class="set-fine">ترجمات معاني القرآن من QuranEnc.com والأحاديث من HadeethEnc.com تُعرض كاملة كما وردت، باسم كل ترجمة وإصدارها وذكر المصدر عند المحتوى. والمحتوى كله مجاني بلا إعلانات.</p>
           <p class="set-fine">الحساب الفلكي الاحتياطي يعمل على الجهاز عند انقطاع الشبكة، وقد يختلف دقيقة أو دقيقتين عن الجهة الرسمية.</p>
         </div>
       </section>
@@ -187,6 +199,7 @@ export function render(root) {
     const act = e.target.closest('[data-act]')?.dataset.act;
     if (!act) return;
     if (act === 'location') locationSheet();
+    else if (act === 'translation') translationSheet();
     else if (act === 'method') methodSheet();
     else if (act === 'school') schoolSheet();
     else if (act === 'install') {

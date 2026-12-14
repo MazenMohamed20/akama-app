@@ -6,6 +6,7 @@ import { currentPeriod } from './prayer.js';
 import * as homeView from './views/home.js';
 import * as prayerView from './views/prayer.js';
 import * as quranView from './views/quran.js';
+import * as hadithView from './views/hadith.js';
 import * as adhkarView from './views/adhkar.js';
 import * as wirdView from './views/wird.js';
 import * as tasbihView from './views/tasbih.js';
@@ -20,6 +21,7 @@ const metaTheme = document.getElementById('metaTheme');
 const TABS = [
   { id: 'home', hash: '#/', label: 'اليوم', icon: 'today' },
   { id: 'quran', hash: '#/quran', label: 'القرآن', icon: 'quran' },
+  { id: 'hadith', hash: '#/hadith', label: 'الحديث', icon: 'hadith' },
   { id: 'adhkar', hash: '#/adhkar', label: 'الأذكار', icon: 'adhkar' },
   { id: 'wird', hash: '#/wird', label: 'الورد', icon: 'wird' },
   { id: 'tasbih', hash: '#/tasbih', label: 'المسبحة', icon: 'tasbih' },
@@ -30,6 +32,8 @@ const ROUTES = [
   { re: /^\/prayer$/, view: prayerView, tab: 'home' },
   { re: /^\/quran$/, view: quranView, fn: 'renderList', tab: 'quran' },
   { re: /^\/quran\/(\d{1,3})$/, view: quranView, fn: 'renderReader', tab: 'quran', full: true, params: ['surah'] },
+  { re: /^\/hadith$/, view: hadithView, tab: 'hadith' },
+  { re: /^\/hadith\/(\d+)$/, view: hadithView, fn: 'renderOne', tab: 'hadith', full: true, params: ['id'] },
   { re: /^\/adhkar(?:\/(sabah|masaa))?$/, view: adhkarView, tab: 'adhkar', params: ['kind'] },
   { re: /^\/wird$/, view: wirdView, tab: 'wird' },
   { re: /^\/tasbih$/, view: tasbihView, tab: 'tasbih' },
@@ -236,6 +240,8 @@ on('loc', () => paint({ scroll: false }));
 on('settings', (key) => {
   if (key === 'theme') applyTheme();
   if (key === 'quranSize' && parseHash().path.startsWith('/quran')) paint({ scroll: false });
+  if (key === 'translation' && parseHash().path.startsWith('/quran')) paint({ scroll: false });
+  if (key === 'hadithLang' && parseHash().path.startsWith('/hadith')) paint({ scroll: false });
 });
 
 document.addEventListener('visibilitychange', () => {
